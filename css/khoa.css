@@ -1,0 +1,22 @@
+.locked .app{display:none}
+.gate{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:20px;overflow:auto;transition:opacity .45s,visibility .45s}
+.gate.open{opacity:0;visibility:hidden}
+.gate form{width:min(420px,100%);padding:34px 32px 32px;animation:rise .8s var(--ease) both}
+.gate.open form{transform:scale(1.03);transition:transform .45s var(--ease)}
+.gate .logo{width:118px;margin:0 0 30px}
+.gate h1{font-size:30px;margin-bottom:8px}
+.gate p{color:var(--ink2)}
+.gate label{display:block;margin:26px 0 8px;font-size:14px;color:var(--ink2)}
+.field{position:relative}
+.field input{width:100%;height:52px;padding:0 56px 0 18px;border:1px solid rgb(var(--fx)/.22);border-radius:16px;background:var(--seg);color:var(--ink);font:inherit;font-size:16px;outline:0;transition:border-color .2s,box-shadow .2s}
+.field input:focus{border-color:var(--gold);box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 28%,transparent)}
+.field button{position:absolute;right:4px;top:4px;width:44px;height:44px;display:grid;place-items:center;color:var(--ink3);border-radius:13px}
+.field button:hover{color:var(--ink)}
+.field svg{width:21px;height:21px} .field [aria-pressed=false] .slash{display:none}
+.gate .err{min-height:1.5em;margin-top:10px;font-size:14px;color:var(--bd)}
+[data-theme=light] .gate .err{color:#b23a16}
+.gate .go{width:100%;height:52px;margin-top:8px;border-radius:16px;background:var(--ink);color:var(--bg);font-weight:500;font-size:16px;transition:transform .2s,opacity .2s}
+.gate .go:hover{transform:translateY(-1px)} .gate .go:active{transform:scale(.985)} .gate .go:disabled{opacity:.6;cursor:progress;transform:none}
+.gate .sai{animation:lac .4s}
+@keyframes lac{25%{transform:translateX(-7px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
+@media print{.gate{display:none}}
