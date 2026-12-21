@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Báo cáo nội bộ</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="theme-color" content="#17181c">
+<script>/* áp dụng giao diện trước khi vẽ trang để không bị nháy */
+(function(){var t;try{t=localStorage.getItem("giao-dien")}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");var g;try{g=localStorage.getItem("menu-gon")}catch(e){}document.documentElement.dataset.rail=g||(innerWidth<1240?"gon":"mo")})()</script>
+<link rel="icon" href="assets/favicon.png">
+<link rel="stylesheet" href="css/font.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/khoa.css">
+</head>
+<body class="locked">
+<div class="sky" aria-hidden="true"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i></div>
+
+<div class="gate" id="gate">
+  <form class="glass" novalidate>
+    <img class="logo on-dark" src="assets/logo.png" width="700" height="262" alt="MBJ">
+    <img class="logo on-light" src="assets/logo-dark.png" width="700" height="262" alt="MBJ">
+    <h1>Báo cáo nội bộ</h1>
+    <p>Vui lòng nhập mật khẩu để xem báo cáo.</p>
+    <label for="pw">Mật khẩu</label>
+    <div class="field">
+      <input id="pw" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" aria-describedby="pwerr">
+      <button type="button" id="eye" aria-pressed="false" aria-label="Hiện mật khẩu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M4 4l16 16"/></svg></button>
+    </div>
+    <p class="err" id="pwerr" role="alert"></p>
+    <button class="go">Xem báo cáo</button>
+  </form>
+</div>
+
+<div class="app">
+  <aside class="rail glass">
+    <div class="rail-head">
+      <img class="mark" src="assets/favicon.png" width="128" height="128" alt="MBJ">
+      <img class="logo on-dark" src="assets/logo.png" width="700" height="262" alt="MBJ">
+      <img class="logo on-light" src="assets/logo-dark.png" width="700" height="262" alt="MBJ">
+      <button id="fold" type="button" aria-label="Thu gọn menu" title="Thu gọn menu"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><path d="M9.500 4.500v15M15.500 10l-2 2 2 2"/></svg></button>
+    </div>
+    <nav id="nav" aria-label="Các phần của báo cáo"><span class="pill" aria-hidden="true"></span></nav>
+    <div class="rail-foot">
+      <span>Số liệu đến ngày 17/12/2026</span>
+    </div>
+  </aside>
+
+  <main id="main" tabindex="-1">
+    <header class="top">
+      <div>
+        <h1 id="title"></h1>
+        <p id="sub"></p>
+      </div>
+      <div class="tools">
+        <button id="theme"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 019.500 4a8.500 8.500 0 1010.500 10.500z"/></svg></button>
+        <button id="prev" aria-label="Phần trước" title="Phần trước"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button id="next" aria-label="Phần sau" title="Phần sau"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+        <button id="full" aria-label="Toàn màn hình" title="Toàn màn hình"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+      </div>
+    </header>
+    <div id="view"></div>
+    <nav id="more" aria-label="Chuyển phần"></nav>
+  </main>
+</div>
+
+<div id="tip" role="status"></div>
+<noscript>Trang cần bật JavaScript để hiển thị báo cáo.</noscript>
+<script src="js/noi-dung.js"></script>
+<script src="js/khoa.js"></script>
+</body>
+</html>
